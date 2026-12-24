@@ -12,8 +12,15 @@
 <body>
   <div class="app">
     <header class="app-header">
-      <h1>タイピング練習</h1>
-      <p class="subtitle">ローマ字入力の練習(変換なし/変換ありを選択可能)</p>
+      <div class="noren" aria-hidden="true">
+        <div class="noren-flap"><span class="noren-side">ろーま字入力</span></div>
+        <div class="noren-flap"><span class="noren-crest">打</span></div>
+        <div class="noren-flap"><span class="noren-side">変換なし・あり</span></div>
+      </div>
+      <div class="shop-sign">
+        <h1>タイピング練習</h1>
+        <p class="subtitle">いらっしゃいませ ― ローマ字入力の練習(変換なし/変換ありを選択可能)</p>
+      </div>
     </header>
 
     <!-- ログインは任意。ログインすると記録がアカウントに紐付く。
@@ -35,9 +42,9 @@
     <!-- 設定画面: ジャンル・難易度・時間を選んでから練習を始める -->
     <section id="setup-screen" class="screen">
       <div class="setting-block" id="content-setting-block">
-        <p class="setting-label">出題内容</p>
+        <p class="setting-label">お品書き（出題内容）</p>
         <div class="category-bar" id="category-bar">
-          <button class="category-btn active" data-category="typing">
+          <button class="category-btn active" data-category="typing"><svg class="category-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><clipPath id="clip-g-salmon"><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z"/></clipPath><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z" fill="#f08a4b"/><g clip-path="url(#clip-g-salmon)"><path d="M25 24 L20 46 M35 23 L31 46 M45 26 L42 46" stroke="#ffd9bd" stroke-width="4.5" stroke-linecap="round"/></g><path d="M18 33 C22 27 28 25.5 34 25.8" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
             <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="6" width="18" height="12" rx="2"/>
               <path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01"/>
@@ -46,7 +53,7 @@
             </svg>
             <span>タイピング</span>
           </button>
-          <button class="category-btn" data-category="business">
+          <button class="category-btn" data-category="business"><svg class="category-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><clipPath id="clip-g-maguro"><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z"/></clipPath><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z" fill="#c73e3a"/><g clip-path="url(#clip-g-maguro)"><path d="M16 38 Q32 31 48 38 M20 31 Q32 26 44 31" stroke="#e88a86" stroke-width="2" fill="none" stroke-linecap="round"/></g><path d="M18 33 C22 27 28 25.5 34 25.8" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
             <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="7.5" width="18" height="12" rx="2"/>
               <path d="M8 7.5V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5"/>
@@ -54,21 +61,21 @@
             </svg>
             <span>ビジネス系</span>
           </button>
-          <button class="category-btn" data-category="it">
+          <button class="category-btn" data-category="it"><svg class="category-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><path d="M15 43 C17 29 32 22 45 27 C52 30 53 37 47 40 C37 34 26 36 20 45 C17 46 15 45 15 43 Z" fill="#f6b8a0"/><path d="M24 30 L27 40 M34 26 L36 36 M44 28 L44 37" stroke="#e07856" stroke-width="2.6" stroke-linecap="round"/><path d="M47 28 L59 17 L56 31 L61 34 L50 38 Z" fill="#e07856"/></svg>
             <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect x="7" y="7" width="10" height="10" rx="1.5"/>
               <path d="M9.5 7V4M14.5 7V4M9.5 20v-3M14.5 20v-3M7 9.5H4M7 14.5H4M20 9.5h-3M20 14.5h-3"/>
             </svg>
             <span>IT系</span>
           </button>
-          <button class="category-btn" data-category="programming">
+          <button class="category-btn" data-category="programming"><svg class="category-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><rect x="17" y="24" width="30" height="17" rx="4" fill="#f2c14e"/><rect x="17" y="24" width="30" height="6" rx="3" fill="#f7d37c"/><rect x="28" y="22" width="8" height="28" fill="#24352b"/></svg>
             <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 8l-4 4 4 4"/>
               <path d="M15 8l4 4-4 4"/>
             </svg>
             <span>プログラミング</span>
           </button>
-          <button class="category-btn" data-category="lyrics">
+          <button class="category-btn" data-category="lyrics"><svg class="category-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><circle cx="23" cy="36" r="14" fill="#24352b"/><circle cx="23" cy="36" r="10.5" fill="#fffdf6"/><circle cx="23" cy="36" r="4.6" fill="#c73e3a"/><circle cx="44" cy="40" r="11.5" fill="#24352b"/><circle cx="44" cy="40" r="8.2" fill="#fffdf6"/><circle cx="44" cy="40" r="3.6" fill="#7a9a4d"/></svg>
             <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 18V5l12-2v13"/>
               <circle cx="6" cy="18" r="3"/>
@@ -76,7 +83,7 @@
             </svg>
             <span>歌詞</span>
           </button>
-          <button class="category-btn" data-category="other">
+          <button class="category-btn" data-category="other"><svg class="category-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="17" y="26" width="30" height="23" rx="5" fill="#24352b"/><ellipse cx="32" cy="27" rx="15" ry="5" fill="#fffdf6"/><circle cx="24" cy="25" r="4" fill="#e86a2a" stroke="#c24e16" stroke-width="1"/><circle cx="22.8" cy="23.8" r="1.2" fill="#ffd9bd"/><circle cx="32" cy="22" r="4" fill="#e86a2a" stroke="#c24e16" stroke-width="1"/><circle cx="30.8" cy="20.8" r="1.2" fill="#ffd9bd"/><circle cx="40" cy="25" r="4" fill="#e86a2a" stroke="#c24e16" stroke-width="1"/><circle cx="38.8" cy="23.8" r="1.2" fill="#ffd9bd"/><circle cx="28" cy="29" r="4" fill="#e86a2a" stroke="#c24e16" stroke-width="1"/><circle cx="26.8" cy="27.8" r="1.2" fill="#ffd9bd"/><circle cx="36" cy="29" r="4" fill="#e86a2a" stroke="#c24e16" stroke-width="1"/><circle cx="34.8" cy="27.8" r="1.2" fill="#ffd9bd"/></svg>
             <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="5" cy="12" r="1.6"/>
               <circle cx="12" cy="12" r="1.6"/>
@@ -91,42 +98,42 @@
         <div class="difficulty-rows subgenre-bar" data-category-group="typing">
           <p class="difficulty-hint">難易度とセットを選んでください。1と2は問題が違います。</p>
           <div class="difficulty-row">
-            <div class="difficulty-name"><strong>易しい</strong><span>単語</span></div>
+            <div class="difficulty-name"><svg class="course-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><clipPath id="clip-salmon"><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z"/></clipPath><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z" fill="#f08a4b"/><g clip-path="url(#clip-salmon)"><path d="M25 24 L20 46 M35 23 L31 46 M45 26 L42 46" stroke="#ffd9bd" stroke-width="4.5" stroke-linecap="round"/></g><path d="M18 33 C22 27 28 25.5 34 25.8" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><strong>易しい</strong><span>単語</span></div>
             <button class="genre-btn choice-btn active" data-genre="difficulty" data-difficulty="easy"><span class="choice-dot"></span><span class="choice-label">易しい 1</span><span class="choice-count">100問</span></button>
             <button class="genre-btn choice-btn" data-genre="difficulty" data-difficulty="easy2"><span class="choice-dot"></span><span class="choice-label">易しい 2</span><span class="choice-count">115問</span></button>
           </div>
           <div class="difficulty-row">
-            <div class="difficulty-name"><strong>ふつう</strong><span>短い文章</span></div>
+            <div class="difficulty-name"><svg class="course-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><clipPath id="clip-maguro"><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z"/></clipPath><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z" fill="#c73e3a"/><g clip-path="url(#clip-maguro)"><path d="M16 38 Q32 31 48 38 M20 31 Q32 26 44 31" stroke="#e88a86" stroke-width="2" fill="none" stroke-linecap="round"/></g><path d="M18 33 C22 27 28 25.5 34 25.8" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><strong>ふつう</strong><span>短い文章</span></div>
             <button class="genre-btn choice-btn" data-genre="difficulty" data-difficulty="normal"><span class="choice-dot"></span><span class="choice-label">ふつう 1</span><span class="choice-count">50問</span></button>
             <button class="genre-btn choice-btn" data-genre="difficulty" data-difficulty="normal2"><span class="choice-dot"></span><span class="choice-label">ふつう 2</span><span class="choice-count">50問</span></button>
           </div>
           <div class="difficulty-row">
-            <div class="difficulty-name"><strong>難しい</strong><span>長めの文章</span></div>
+            <div class="difficulty-name"><svg class="course-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><path d="M15 43 C17 29 32 22 45 27 C52 30 53 37 47 40 C37 34 26 36 20 45 C17 46 15 45 15 43 Z" fill="#f6b8a0"/><path d="M24 30 L27 40 M34 26 L36 36 M44 28 L44 37" stroke="#e07856" stroke-width="2.6" stroke-linecap="round"/><path d="M47 28 L59 17 L56 31 L61 34 L50 38 Z" fill="#e07856"/><path d="M20 36 C25 29 34 26 42 28" stroke="rgba(255,255,255,.6)" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><strong>難しい</strong><span>長めの文章</span></div>
             <button class="genre-btn choice-btn" data-genre="difficulty" data-difficulty="hard"><span class="choice-dot"></span><span class="choice-label">難しい 1</span><span class="choice-count">50問</span></button>
             <button class="genre-btn choice-btn" data-genre="difficulty" data-difficulty="hard2"><span class="choice-dot"></span><span class="choice-label">難しい 2</span><span class="choice-count">50問</span></button>
           </div>
           <div class="difficulty-row">
-            <div class="difficulty-name"><strong>激むず</strong><span>長文</span></div>
+            <div class="difficulty-name"><svg class="course-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><rect x="17" y="24" width="30" height="17" rx="4" fill="#f2c14e"/><rect x="17" y="24" width="30" height="6" rx="3" fill="#f7d37c"/><rect x="28" y="22" width="8" height="28" fill="#24352b"/></svg><strong>激むず</strong><span>長文</span></div>
             <button class="genre-btn choice-btn" data-genre="difficulty" data-difficulty="extreme"><span class="choice-dot"></span><span class="choice-label">激むず 1</span><span class="choice-count">30問</span></button>
             <button class="genre-btn choice-btn" data-genre="difficulty" data-difficulty="extreme2"><span class="choice-dot"></span><span class="choice-label">激むず 2</span><span class="choice-count">30問・ふりがな付き</span></button>
           </div>
           <div class="difficulty-row difficulty-row-long">
-            <div class="difficulty-name"><strong>長文</strong><span>別ジャンル</span></div>
+            <div class="difficulty-name"><svg class="course-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><circle cx="23" cy="36" r="14" fill="#24352b"/><circle cx="23" cy="36" r="10.5" fill="#fffdf6"/><circle cx="23" cy="36" r="4.6" fill="#c73e3a"/><circle cx="20" cy="33" r="1.6" fill="#f2b04e"/><circle cx="44" cy="40" r="11.5" fill="#24352b"/><circle cx="44" cy="40" r="8.2" fill="#fffdf6"/><circle cx="44" cy="40" r="3.6" fill="#7a9a4d"/></svg><strong>長文</strong><span>別ジャンル</span></div>
             <button class="genre-btn choice-btn" data-genre="nagabun"><span class="choice-dot"></span><span class="choice-label">長文</span></button>
           </div>
         </div>
         <div class="difficulty-bar subgenre-bar" data-category-group="business" style="display:none;">
-          <button class="genre-btn active" data-genre="business">ビジネス用語</button>
-          <button class="genre-btn" data-genre="email">メール</button>
-          <button class="genre-btn is-locked" data-genre="keigo" data-locked-pack="keigo">敬語（有料）</button>
-          <button class="genre-btn is-locked" data-genre="numbers" data-locked-pack="numbers">数字・日付・単位（有料）</button>
+          <button class="genre-btn active" data-genre="business"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><clipPath id="clip-g-maguro"><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z"/></clipPath><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z" fill="#c73e3a"/><g clip-path="url(#clip-g-maguro)"><path d="M16 38 Q32 31 48 38 M20 31 Q32 26 44 31" stroke="#e88a86" stroke-width="2" fill="none" stroke-linecap="round"/></g><path d="M18 33 C22 27 28 25.5 34 25.8" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>ビジネス用語</button>
+          <button class="genre-btn" data-genre="email"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><rect x="17" y="24" width="30" height="17" rx="4" fill="#f2c14e"/><rect x="17" y="24" width="30" height="6" rx="3" fill="#f7d37c"/><rect x="28" y="22" width="8" height="28" fill="#24352b"/></svg>メール</button>
+          <button class="genre-btn is-locked" data-genre="keigo" data-locked-pack="keigo"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="17" y="26" width="30" height="23" rx="5" fill="#24352b"/><ellipse cx="32" cy="27" rx="15" ry="5" fill="#fffdf6"/><ellipse cx="25" cy="26" rx="6" ry="3.6" fill="#e8a33d" transform="rotate(-18 25 26)"/><ellipse cx="33" cy="23" rx="6" ry="3.6" fill="#e8a33d" transform="rotate(8 33 23)"/><ellipse cx="41" cy="26" rx="6" ry="3.6" fill="#e8a33d" transform="rotate(20 41 26)"/><ellipse cx="29" cy="30" rx="6" ry="3.6" fill="#e8a33d" transform="rotate(-6 29 30)"/><ellipse cx="38" cy="30" rx="6" ry="3.6" fill="#e8a33d" transform="rotate(12 38 30)"/></svg>敬語（有料）</button>
+          <button class="genre-btn is-locked" data-genre="numbers" data-locked-pack="numbers"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><circle cx="23" cy="36" r="14" fill="#24352b"/><circle cx="23" cy="36" r="10.5" fill="#fffdf6"/><circle cx="23" cy="36" r="4.6" fill="#c73e3a"/><circle cx="44" cy="40" r="11.5" fill="#24352b"/><circle cx="44" cy="40" r="8.2" fill="#fffdf6"/><circle cx="44" cy="40" r="3.6" fill="#7a9a4d"/></svg>数字・日付・単位（有料）</button>
         </div>
         <div class="difficulty-bar subgenre-bar" data-category-group="it" style="display:none;">
-          <button class="genre-btn active" data-genre="it">IT用語</button>
-          <button class="genre-btn" data-genre="dev">実務会話</button>
-          <button class="genre-btn is-locked" data-genre="itpass" data-locked-pack="itpass">Iパス用語（有料）</button>
-          <button class="genre-btn is-locked" data-genre="kihonjoho" data-locked-pack="kihonjoho">基本情報（有料）</button>
-          <button class="genre-btn is-locked" data-genre="shortcut" data-locked-pack="shortcut">ショートカットキー（有料）</button>
+          <button class="genre-btn active" data-genre="it"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><path d="M15 43 C17 29 32 22 45 27 C52 30 53 37 47 40 C37 34 26 36 20 45 C17 46 15 45 15 43 Z" fill="#f6b8a0"/><path d="M24 30 L27 40 M34 26 L36 36 M44 28 L44 37" stroke="#e07856" stroke-width="2.6" stroke-linecap="round"/><path d="M47 28 L59 17 L56 31 L61 34 L50 38 Z" fill="#e07856"/></svg>IT用語</button>
+          <button class="genre-btn" data-genre="dev"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><clipPath id="clip-g-salmon"><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z"/></clipPath><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z" fill="#f08a4b"/><g clip-path="url(#clip-g-salmon)"><path d="M25 24 L20 46 M35 23 L31 46 M45 26 L42 46" stroke="#ffd9bd" stroke-width="4.5" stroke-linecap="round"/></g><path d="M18 33 C22 27 28 25.5 34 25.8" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>実務会話</button>
+          <button class="genre-btn is-locked" data-genre="itpass" data-locked-pack="itpass"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="32" cy="34" rx="15" ry="11" fill="#fdf3e3" stroke="#e3d3b8" stroke-width="1.6"/><path d="M22 30 Q32 24 42 30 M21 36 Q32 30 43 36" stroke="#e8d9bd" stroke-width="2" fill="none"/></svg>Iパス用語（有料）</button>
+          <button class="genre-btn is-locked" data-genre="kihonjoho" data-locked-pack="kihonjoho"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><clipPath id="clip-g-anago"><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z"/></clipPath><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z" fill="#a9743f"/><g clip-path="url(#clip-g-anago)"><path d="M16 36 Q32 29 48 36" stroke="#7c4f24" stroke-width="3" fill="none" stroke-linecap="round"/></g><path d="M18 33 C22 27 28 25.5 34 25.8" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>基本情報（有料）</button>
+          <button class="genre-btn is-locked" data-genre="shortcut" data-locked-pack="shortcut"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><clipPath id="clip-g-kohada"><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z"/></clipPath><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z" fill="#9fb4bd"/><g clip-path="url(#clip-g-kohada)"><path d="M16 38 Q32 31 48 38" stroke="#5f7d8c" stroke-width="3" fill="none"/><path d="M22 29 L24 42 M32 26 L33 43 M42 29 L41 42" stroke="#d7e4ea" stroke-width="2.4"/></g><path d="M18 33 C22 27 28 25.5 34 25.8" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>ショートカットキー（有料）</button>
           <!-- 動作確認用のサンプル。実際のセンテンスができたら、
                data-genre を新しいジャンル名にして本物のsentencesファイルに差し替え、
                app.jsのstartRound()にそのジャンルのpool分岐を追加し、
@@ -134,9 +141,9 @@
                不要ならこのボタンごと削除してOKです。 -->
         </div>
         <div class="difficulty-bar subgenre-bar" data-category-group="programming" style="display:none;">
-          <button class="genre-btn active" data-genre="js">JS</button>
-          <button class="genre-btn" data-genre="sql">SQL</button>
-          <button class="genre-btn is-locked" data-genre="vba" data-locked-pack="vba">VBA（有料）</button>
+          <button class="genre-btn active" data-genre="js"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><clipPath id="clip-g-salmon"><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z"/></clipPath><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z" fill="#f08a4b"/><g clip-path="url(#clip-g-salmon)"><path d="M25 24 L20 46 M35 23 L31 46 M45 26 L42 46" stroke="#ffd9bd" stroke-width="4.5" stroke-linecap="round"/></g><path d="M18 33 C22 27 28 25.5 34 25.8" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>JS</button>
+          <button class="genre-btn" data-genre="sql"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><clipPath id="clip-g-maguro"><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z"/></clipPath><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z" fill="#c73e3a"/><g clip-path="url(#clip-g-maguro)"><path d="M16 38 Q32 31 48 38 M20 31 Q32 26 44 31" stroke="#e88a86" stroke-width="2" fill="none" stroke-linecap="round"/></g><path d="M18 33 C22 27 28 25.5 34 25.8" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>SQL</button>
+          <button class="genre-btn is-locked" data-genre="vba" data-locked-pack="vba"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><rect x="17" y="24" width="30" height="17" rx="4" fill="#f2c14e"/><rect x="17" y="24" width="30" height="6" rx="3" fill="#f7d37c"/><rect x="28" y="22" width="8" height="28" fill="#24352b"/></svg>VBA（有料）</button>
         </div>
         <div class="difficulty-bar subgenre-bar" data-category-group="lyrics" style="display:none;">
           <!-- 歌詞は曲ごとに個別課金する方針。曲を増やす場合は、
@@ -144,19 +151,19 @@
                lyrics-sentences.js側のLYRICS_SONGSに追加したgenreと
                同じ値にする(全ボタンに is-locked + data-locked-pack を付けること)。
                詳しい手順はlyrics-sentences.jsの先頭コメント参照。 -->
-          <button class="genre-btn active is-locked" data-genre="lyrics" data-locked-pack="lyrics">盛れ！ミ・アモーレ（有料）</button>
-          <button class="genre-btn is-locked" data-genre="lyrics-yorunoodoriko" data-locked-pack="lyrics-yorunoodoriko">夜の踊り子（有料）</button>
-          <button class="genre-btn is-locked" data-genre="lyrics-sukisugitemetu" data-locked-pack="lyrics-sukisugitemetu">好きすぎて滅！（有料）</button>
+          <button class="genre-btn active is-locked" data-genre="lyrics" data-locked-pack="lyrics"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><circle cx="23" cy="36" r="14" fill="#24352b"/><circle cx="23" cy="36" r="10.5" fill="#fffdf6"/><circle cx="23" cy="36" r="4.6" fill="#c73e3a"/><circle cx="44" cy="40" r="11.5" fill="#24352b"/><circle cx="44" cy="40" r="8.2" fill="#fffdf6"/><circle cx="44" cy="40" r="3.6" fill="#7a9a4d"/></svg>盛れ！ミ・アモーレ（有料）</button>
+          <button class="genre-btn is-locked" data-genre="lyrics-yorunoodoriko" data-locked-pack="lyrics-yorunoodoriko"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="17" y="26" width="30" height="23" rx="5" fill="#24352b"/><ellipse cx="32" cy="27" rx="15" ry="5" fill="#fffdf6"/><ellipse cx="25" cy="26" rx="6" ry="3.6" fill="#e8a33d" transform="rotate(-18 25 26)"/><ellipse cx="33" cy="23" rx="6" ry="3.6" fill="#e8a33d" transform="rotate(8 33 23)"/><ellipse cx="41" cy="26" rx="6" ry="3.6" fill="#e8a33d" transform="rotate(20 41 26)"/><ellipse cx="29" cy="30" rx="6" ry="3.6" fill="#e8a33d" transform="rotate(-6 29 30)"/><ellipse cx="38" cy="30" rx="6" ry="3.6" fill="#e8a33d" transform="rotate(12 38 30)"/></svg>夜の踊り子（有料）</button>
+          <button class="genre-btn is-locked" data-genre="lyrics-sukisugitemetu" data-locked-pack="lyrics-sukisugitemetu"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="17" y="26" width="30" height="23" rx="5" fill="#24352b"/><ellipse cx="32" cy="27" rx="15" ry="5" fill="#fffdf6"/><circle cx="24" cy="25" r="4" fill="#e86a2a" stroke="#c24e16" stroke-width="1"/><circle cx="22.8" cy="23.8" r="1.2" fill="#ffd9bd"/><circle cx="32" cy="22" r="4" fill="#e86a2a" stroke="#c24e16" stroke-width="1"/><circle cx="30.8" cy="20.8" r="1.2" fill="#ffd9bd"/><circle cx="40" cy="25" r="4" fill="#e86a2a" stroke="#c24e16" stroke-width="1"/><circle cx="38.8" cy="23.8" r="1.2" fill="#ffd9bd"/><circle cx="28" cy="29" r="4" fill="#e86a2a" stroke="#c24e16" stroke-width="1"/><circle cx="26.8" cy="27.8" r="1.2" fill="#ffd9bd"/><circle cx="36" cy="29" r="4" fill="#e86a2a" stroke="#c24e16" stroke-width="1"/><circle cx="34.8" cy="27.8" r="1.2" fill="#ffd9bd"/></svg>好きすぎて滅！（有料）</button>
         </div>
         <div class="difficulty-bar subgenre-bar" data-category-group="other" style="display:none;">
-          <button class="genre-btn active" data-genre="maniawankatta">間に合わんかった鯖語録</button>
-          <button class="genre-btn is-locked" data-genre="kokugospi" data-locked-pack="kokugospi">国語SPI（有料）</button>
-          <button class="genre-btn is-locked" data-genre="shakaikagaku" data-locked-pack="shakaikagaku">社会科学（有料）</button>
+          <button class="genre-btn active" data-genre="maniawankatta"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><clipPath id="clip-g-toro"><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z"/></clipPath><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z" fill="#e58a8a"/><g clip-path="url(#clip-g-toro)"><path d="M18 39 Q32 32 46 39 M22 31 Q32 26 42 31" stroke="#f6c6c6" stroke-width="2.6" fill="none" stroke-linecap="round"/></g><path d="M18 33 C22 27 28 25.5 34 25.8" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>間に合わんかった鯖語録</button>
+          <button class="genre-btn is-locked" data-genre="kokugospi" data-locked-pack="kokugospi"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="32" cy="34" rx="15" ry="11" fill="#fdf3e3" stroke="#e3d3b8" stroke-width="1.6"/><path d="M22 30 Q32 24 42 30 M21 36 Q32 30 43 36" stroke="#e8d9bd" stroke-width="2" fill="none"/></svg>国語SPI（有料）</button>
+          <button class="genre-btn is-locked" data-genre="shakaikagaku" data-locked-pack="shakaikagaku"><svg class="genre-sushi" viewBox="0 0 64 60" aria-hidden="true"><ellipse cx="32" cy="51" rx="29" ry="7" fill="#e8e0cc" stroke="#b3a37f" stroke-width="2"/><ellipse cx="32" cy="50.5" rx="22" ry="4.6" fill="none" stroke="#2c4a68" stroke-width="1.2" opacity="0.55"/><rect x="16" y="36" width="32" height="13" rx="6" fill="#fffdf6" stroke="#d8cdb2" stroke-width="1.6"/><ellipse cx="23" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="31" cy="47" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="39" cy="45" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="27" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><ellipse cx="36" cy="42" rx="2.2" ry="1.3" fill="#efe6d0"/><clipPath id="clip-g-anago"><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z"/></clipPath><path d="M14 41 C14 29 22 24 32 24 C42 24 50 29 50 41 C50 45 46 46 42 45 L22 45 C18 46 14 45 14 41 Z" fill="#a9743f"/><g clip-path="url(#clip-g-anago)"><path d="M16 36 Q32 29 48 36" stroke="#7c4f24" stroke-width="3" fill="none" stroke-linecap="round"/></g><path d="M18 33 C22 27 28 25.5 34 25.8" stroke="rgba(255,255,255,.55)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>社会科学（有料）</button>
         </div>
       </div>
 
       <div class="setting-block" id="mode-setting-block">
-        <p class="setting-label">入力モード</p>
+        <p class="setting-label">お好み（入力モード）</p>
         <div class="difficulty-bar">
           <button class="mode-btn active" data-mode="off">変換なし</button>
           <button class="mode-btn" data-mode="on">変換あり</button>
@@ -164,7 +171,7 @@
       </div>
 
       <div class="setting-block">
-        <p class="setting-label">記号問題</p>
+        <p class="setting-label">お好み（記号問題）</p>
         <div class="difficulty-bar">
           <button class="punctuation-btn active" data-punctuation="on">！？を含める</button>
           <button class="punctuation-btn" data-punctuation="off">！？を除く</button>
@@ -172,7 +179,7 @@
       </div>
 
       <div class="setting-block">
-        <p class="setting-label">ふりがな</p>
+        <p class="setting-label">お好み（ふりがな）</p>
         <div class="difficulty-bar">
           <button class="furigana-btn active" data-furigana="on">表示する</button>
           <button class="furigana-btn" data-furigana="off">表示しない</button>
@@ -180,7 +187,7 @@
       </div>
 
       <div class="setting-block">
-        <p class="setting-label">制限時間</p>
+        <p class="setting-label">お時間（制限時間）</p>
         <div class="difficulty-bar">
           <button class="duration-btn active" data-duration="30">30秒</button>
           <button class="duration-btn" data-duration="60">60秒</button>
@@ -194,7 +201,7 @@
       <button id="start-btn" class="start-btn">はじめる</button>
 
       <details class="weak-key-panel">
-        <summary>苦手なキーを確認する</summary>
+        <summary>苦手なキーを確認する（店主のメモ）</summary>
         <div class="weak-key-header">
           <p class="muted-text">直近の練習でミスが多かったキーです</p>
           <button id="reset-stats-btn" class="ghost-btn">記録をリセット</button>
@@ -216,13 +223,19 @@
         <!-- 歌詞ジャンルのときだけ「曲名 / アーティスト（作詞・作曲）」を表示する。他ジャンルでは常にhidden。 -->
         <p class="lyrics-credit" id="lyrics-credit" hidden></p>
 
-        <div class="display-line-wrap">
+        <div class="conveyor-lane" id="conveyor-lane">
+          <div class="sushi-plate" id="sushi-plate" aria-hidden="true"></div>
+          <div class="eaten-plate" id="eaten-plate" aria-hidden="true"></div>
+          <div class="soy-dish" aria-hidden="true"></div>
+          <div class="tea-cup" aria-hidden="true"></div>
+          <div class="display-line-wrap" id="display-line-wrap">
           <p class="display-line" id="display-line"></p>
           <!-- 国語SPIなど、displayの右下に補足(作者名・代表作など)を小さく添えたい
                ジャンル専用。item.hintがある問題のときだけ表示する(入力対象には含めない)。 -->
           <p class="display-hint" id="display-hint" hidden></p>
+          <div class="romaji-line" id="romaji-line"></div>
+          </div>
         </div>
-        <div class="romaji-line" id="romaji-line"></div>
         <textarea
           id="ime-input"
           class="ime-input"
@@ -282,7 +295,7 @@
 
     <!-- ジャンルごとの自己ベストランキング。ページ最下部に常時表示(制限時間は区別せず、そのジャンルの中で一番速い記録を表示) -->
     <section class="genre-ranking-overview" id="genre-ranking-overview">
-      <h2 class="genre-ranking-title">ジャンル別ランキング(自己ベスト)</h2>
+      <h2 class="genre-ranking-title">常連名簿（ジャンル別ランキング・自己ベスト）</h2>
       <div class="ranking-tab-bar" id="genre-ranking-tabs"></div>
       <div class="genre-ranking-grid" id="genre-ranking-grid"></div>
     </section>

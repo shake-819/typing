@@ -23,6 +23,8 @@ const state = {
   imeMismatchActive: false, // 変換ありモードで「今まさに打ち間違えている状態」かどうか(ミスの二重カウント防止用)
   imeMaxMatched: 0, // 変換ありモードで、今の設問について「これまでに正しく入力できた文字数」の最大値(打鍵数の二重計上防止用)
   isComposing: false, // 変換ありモードでIME変換中(未確定文字入力中)かどうか(変換中の誤ミス判定防止用)
+  plateTimer: null, // 皿がレーンを流れ切るまでのタイマー
+  lastEatenCount: 0,
   pendingRankingScore: null // 名前未登録の状態でラウンドが終わったとき、名前登録後に送信するスコアを一時保存する
 };
 
@@ -39,6 +41,10 @@ const els = {
   punctuationButtons: document.querySelectorAll(".punctuation-btn"),
   furiganaButtons: document.querySelectorAll(".furigana-btn"),
   displayLine: document.getElementById("display-line"),
+  displayLineWrap: document.getElementById("display-line-wrap"),
+  conveyorLane: document.getElementById("conveyor-lane"),
+  sushiPlate: document.getElementById("sushi-plate"),
+  eatenPlate: document.getElementById("eaten-plate"),
   romajiLine: document.getElementById("romaji-line"),
   imeInput: document.getElementById("ime-input"),
   modeSettingBlock: document.getElementById("mode-setting-block"),
@@ -296,6 +302,158 @@ function renderDisplayLine(item) {
   els.displayLine.innerHTML = html;
 }
 
+// --- 回転レーン: 実物の寿司皿が左から右へ流れ、お題テキストは中央固定 ---
+// 流れ切っても問題はそのまま、次の皿が流れてくる(見た目だけの演出)。
+// 打ち切ると皿は手前カウンター中央へ移って空の皿になる。
+// 長文・歌詞は読む量が多いので流さない。
+const SUSHI_KINDS = ["salmon", "maguro", "ebi", "tamago", "maki", "ikura", "uni", "hotate", "tako", "ika", "purin"];
+
+// 寿司1貫。輪郭線なし・柔らかいグラデーションで、シャリは生成り色で
+// ネタより一回り小さく手前にのぞく。x,y は左上、w は幅。
+function sushiPieceSvg(kind, x, y, w) {
+  const u = w / 64; // 64幅を基準にした拡大率
+  const X = (v) => (x + v * u).toFixed(1);
+  const Y = (v) => (y + v * u).toFixed(1);
+  const S = (v) => (v * u).toFixed(1);
+  const grains = [[18, 34], [28, 37], [38, 34], [48, 37], [23, 40], [43, 40]]
+    .map(([gx, gy]) => `<ellipse cx="${X(gx)}" cy="${Y(gy)}" rx="${S(3.4)}" ry="${S(1.7)}" fill="#e9dfc8" opacity="0.8"/>`).join("");
+  const rice = `<rect x="${X(9)}" y="${Y(27)}" width="${S(46)}" height="${S(16)}" rx="${S(8)}" fill="url(#g-rice)"/>${grains}`;
+  const drape = (grad, extra) =>
+    `<path d="M${X(4)} ${Y(34)} C${X(4)} ${Y(16)} ${X(16)} ${Y(9)} ${X(32)} ${Y(9)} C${X(48)} ${Y(9)} ${X(60)} ${Y(16)} ${X(60)} ${Y(34)} C${X(60)} ${Y(39)} ${X(55)} ${Y(40)} ${X(50)} ${Y(39)} L${X(14)} ${Y(39)} C${X(9)} ${Y(40)} ${X(4)} ${Y(39)} ${X(4)} ${Y(34)} Z" fill="url(#${grad})"/>` +
+    `<ellipse cx="${X(24)}" cy="${Y(16)}" rx="${S(13)}" ry="${S(4.5)}" fill="#ffffff" opacity="0.28"/>${extra || ""}`;
+  switch (kind) {
+    case "salmon": return rice + drape("g-salmon",
+      `<path d="M${X(20)} ${Y(11)} L${X(15)} ${Y(38)} M${X(34)} ${Y(10)} L${X(30)} ${Y(38)} M${X(48)} ${Y(12)} L${X(45)} ${Y(38)}" stroke="#ffe3c8" stroke-width="${S(5)}" stroke-linecap="round" opacity="0.85"/>`);
+    case "maguro": return rice + drape("g-maguro",
+      `<path d="M${X(8)} ${Y(33)} Q${X(32)} ${Y(24)} ${X(56)} ${Y(33)}" stroke="#e88a86" stroke-width="${S(2.4)}" fill="none" stroke-linecap="round" opacity="0.7"/>`);
+    case "ebi": return rice +
+      `<path d="M${X(5)} ${Y(38)} C${X(7)} ${Y(18)} ${X(26)} ${Y(9)} ${X(44)} ${Y(14)} C${X(54)} ${Y(17)} ${X(55)} ${Y(26)} ${X(47)} ${Y(30)} C${X(34)} ${Y(21)} ${X(18)} ${Y(25)} ${X(12)} ${Y(40)} C${X(9)} ${Y(41)} ${X(5)} ${Y(40)} ${X(5)} ${Y(38)} Z" fill="url(#g-ebi)"/>` +
+      `<path d="M${X(20)} ${Y(15)} L${X(17)} ${Y(32)} M${X(33)} ${Y(13)} L${X(31)} ${Y(29)}" stroke="#e07856" stroke-width="${S(3.4)}" stroke-linecap="round" opacity="0.75"/>` +
+      `<path d="M${X(46)} ${Y(15)} L${X(62)} ${Y(3)} L${X(58)} ${Y(19)} L${X(65)} ${Y(23)} L${X(50)} ${Y(29)} Z" fill="#d95f3e"/>`;
+    case "tamago": return rice +
+      `<rect x="${X(8)}" y="${Y(10)}" width="${S(48)}" height="${S(27)}" rx="${S(7)}" fill="url(#g-tamago)"/>` +
+      [[18, 18], [30, 15], [44, 19], [24, 27], [40, 28]].map(([gx, gy]) =>
+        `<circle cx="${X(gx)}" cy="${Y(gy)}" r="${S(1.6)}" fill="#d9a83e" opacity="0.55"/>`).join("") +
+      `<rect x="${X(27)}" y="${Y(8)}" width="${S(10)}" height="${S(35)}" fill="#24352b"/>`;
+    case "tako": return rice + drape("g-tako",
+      `<path d="M${X(6)} ${Y(20)} Q${X(14)} ${Y(13)} ${X(22)} ${Y(19)} Q${X(30)} ${Y(13)} ${X(38)} ${Y(19)} Q${X(46)} ${Y(13)} ${X(54)} ${Y(19)}" stroke="#c9a3b8" stroke-width="${S(3)}" fill="none" stroke-linecap="round"/>` +
+      `<path d="M${X(7)} ${Y(34)} Q${X(32)} ${Y(28)} ${X(57)} ${Y(34)} L${X(57)} ${Y(38)} Q${X(32)} ${Y(33)} ${X(7)} ${Y(38)} Z" fill="#8a6a7d" opacity="0.85"/>`);
+    case "ika": return rice + drape("g-ika",
+      `<path d="M${X(20)} ${Y(13)} L${X(19)} ${Y(36)} M${X(32)} ${Y(11)} L${X(32)} ${Y(37)} M${X(44)} ${Y(13)} L${X(45)} ${Y(36)}" stroke="#cfd4d8" stroke-width="${S(1.8)}" stroke-linecap="round"/>`);
+    case "hotate": return rice +
+      `<ellipse cx="${X(32)}" cy="${Y(26)}" rx="${S(24)}" ry="${S(16)}" fill="url(#g-hotate)"/>` +
+      `<path d="M${X(14)} ${Y(21)} Q${X(32)} ${Y(12)} ${X(50)} ${Y(21)}" stroke="#e8d9bd" stroke-width="${S(2.6)}" fill="none" stroke-linecap="round"/>`;
+    case "ikura": case "uni": {
+      const body = `<rect x="${X(10)}" y="${Y(14)}" width="${S(44)}" height="${S(29)}" rx="${S(7)}" fill="url(#g-nori)"/>` +
+        `<ellipse cx="${X(32)}" cy="${Y(15)}" rx="${S(22)}" ry="${S(6.5)}" fill="#f5efdd"/>`;
+      if (kind === "ikura") return body + [[20, 13], [32, 9], [44, 13], [26, 18], [38, 18]].map(([gx, gy]) =>
+        `<circle cx="${X(gx)}" cy="${Y(gy)}" r="${S(6)}" fill="url(#g-ikura)"/><circle cx="${X(gx - 2)}" cy="${Y(gy - 2)}" r="${S(1.8)}" fill="#ffe3c8"/>`).join("");
+      return body + [[20, 14, -18], [32, 10, 8], [45, 14, 20], [26, 19, -6], [39, 19, 12]].map(([gx, gy, r]) =>
+        `<ellipse cx="${X(gx)}" cy="${Y(gy)}" rx="${S(8.6)}" ry="${S(5)}" fill="url(#g-uni)" transform="rotate(${r} ${X(gx)} ${Y(gy)})"/>`).join("");
+    }
+    default: return rice;
+  }
+}
+
+function makiPieceSvg(cx, cy, r) {
+  return `<ellipse cx="${cx}" cy="${cy + r * 0.55}" rx="${r}" ry="${r * 0.72}" fill="url(#g-nori)"/>` +
+    `<rect x="${cx - r}" y="${cy - r * 0.5}" width="${r * 2}" height="${r * 1.05}" fill="url(#g-nori)"/>` +
+    `<ellipse cx="${cx}" cy="${cy - r * 0.5}" rx="${r}" ry="${r * 0.72}" fill="#24352b"/>` +
+    `<ellipse cx="${cx}" cy="${cy - r * 0.5}" rx="${r * 0.78}" ry="${r * 0.55}" fill="#f5efdd"/>` +
+    `<rect x="${cx - r * 0.3}" y="${cy - r * 0.72}" width="${r * 0.6}" height="${r * 0.44}" rx="${r * 0.1}" fill="#f2c14e"/>`;
+}
+
+const SUSHI_GRADIENTS = `<defs>
+<linearGradient id="g-rice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf8ec"/><stop offset="1" stop-color="#e6dbc2"/></linearGradient>
+<linearGradient id="g-salmon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a05e"/><stop offset="1" stop-color="#e4763a"/></linearGradient>
+<linearGradient id="g-maguro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d84a44"/><stop offset="1" stop-color="#a82c2c"/></linearGradient>
+<linearGradient id="g-ebi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf0e6"/><stop offset="1" stop-color="#f2c4a8"/></linearGradient>
+<linearGradient id="g-tamago" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d37c"/><stop offset="1" stop-color="#eebd4a"/></linearGradient>
+<linearGradient id="g-tako" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf6f2"/><stop offset="1" stop-color="#e8d5da"/></linearGradient>
+<linearGradient id="g-ika" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e8ea"/></linearGradient>
+<linearGradient id="g-hotate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf6e8"/><stop offset="1" stop-color="#ecdcc0"/></linearGradient>
+<linearGradient id="g-nori" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e4536"/><stop offset="1" stop-color="#16241b"/></linearGradient>
+<radialGradient id="g-ikura" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#f68a3e"/><stop offset="1" stop-color="#d95416"/></radialGradient>
+<linearGradient id="g-uni" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b04e"/><stop offset="1" stop-color="#d98a2b"/></linearGradient>
+<linearGradient id="g-purin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c65e"/><stop offset="1" stop-color="#e8943a"/></linearGradient>
+</defs>`;
+
+// 皿: 横長楕円(縦は横の約1/4)、白地にマスタード色の細い内側ライン。
+// 握り2貫は斜めに重なり、左手前が大きく右奥がやや小さい。
+function sushiPlateSvg(kind) {
+  let food;
+  if (kind === "maki") {
+    food = makiPieceSvg(78, 34, 19) + makiPieceSvg(122, 34, 19) + makiPieceSvg(100, 50, 21);
+  } else if (kind === "purin") {
+    food = `<path d="M72 68 L80 34 Q82 26 100 26 Q118 26 120 34 L128 68 Q100 76 72 68 Z" fill="url(#g-purin)"/>` +
+      `<ellipse cx="92" cy="42" rx="7" ry="13" fill="#ffffff" opacity="0.35"/>` +
+      `<path d="M84 28 Q88 16 100 18 Q112 16 116 28 Q108 33 100 30 Q92 33 84 28 Z" fill="#fffdf6"/>` +
+      `<circle cx="100" cy="15" r="6.5" fill="#c73e3a"/><circle cx="97.8" cy="12.8" r="2" fill="#f0a8a0"/>` +
+      `<path d="M100 9 Q104 3 109 2" stroke="#5a7a3a" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  } else {
+    food = sushiPieceSvg(kind, 88, 10, 62) + sushiPieceSvg(kind, 42, 24, 72);
+  }
+  return `<svg viewBox="0 0 200 92" aria-hidden="true">${SUSHI_GRADIENTS}` +
+    `<ellipse cx="100" cy="76" rx="94" ry="14" fill="#000000" opacity="0.14"/>` +
+    `<ellipse cx="100" cy="71" rx="96" ry="17" fill="#fdfcf8"/>` +
+    `<ellipse cx="100" cy="70" rx="84" ry="13.5" fill="none" stroke="#c9a227" stroke-width="2"/>` +
+    food + `</svg>`;
+}
+
+// 完食した空皿はカウンター中央に積み重なっていく
+function emptyPlateSvg(stack) {
+  let layers = "";
+  const n = Math.min(stack, 8);
+  for (let i = 0; i < n; i++) {
+    const cy = 62 - i * 5;
+    layers += `<ellipse cx="100" cy="${cy + 4}" rx="92" ry="15" fill="#e8e2d2"/>` +
+      `<ellipse cx="100" cy="${cy}" rx="94" ry="16" fill="#fdfcf8"/>` +
+      `<ellipse cx="100" cy="${cy - 1}" rx="82" ry="12.5" fill="none" stroke="#c9a227" stroke-width="2"/>`;
+  }
+  return `<svg viewBox="0 0 200 92" aria-hidden="true">${layers}</svg>`;
+}
+
+function plateFlowSeconds(item) {
+  if (!item || item.kana.length > LONG_TEXT_THRESHOLD) return 0;
+  if (state.genre === "nagabun" || state.genre.startsWith("lyrics")) return 0;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return 0;
+  return Math.min(26, Math.max(9, 6 + item.kana.length * 0.55));
+}
+
+function stopPlateFlow() {
+  clearTimeout(state.plateTimer);
+  state.plateTimer = null;
+  els.sushiPlate.classList.remove("flowing");
+  els.conveyorLane.classList.remove("running");
+}
+
+function startPlateFlow() {
+  const seconds = plateFlowSeconds(state.currentItem);
+  if (!seconds || state.roundOver) return;
+  els.sushiPlate.style.setProperty("--plate-flow-duration", seconds + "s");
+  els.sushiPlate.classList.remove("flowing");
+  void els.sushiPlate.offsetWidth;
+  els.sushiPlate.classList.add("flowing");
+  els.conveyorLane.classList.add("running");
+  clearTimeout(state.plateTimer);
+  state.plateTimer = setTimeout(onPlatePassed, seconds * 1000);
+}
+
+function onPlatePassed() {
+  // 見た目だけの演出: 流れ切っても問題・スコアはそのまま、次の皿が流れてくる
+  if (state.roundOver || !state.startTime) return;
+  const kind = SUSHI_KINDS[Math.floor(Math.random() * SUSHI_KINDS.length)];
+  els.sushiPlate.innerHTML = sushiPlateSvg(kind);
+  startPlateFlow();
+}
+
+function showEatenPlate() {
+  els.eatenPlate.innerHTML = emptyPlateSvg(state.roundStats.itemsDone);
+  els.eatenPlate.classList.remove("show");
+  void els.eatenPlate.offsetWidth;
+  els.eatenPlate.classList.add("show");
+}
+
 function nextItem() {
   if (state.roundOver) return;
   refillQueueIfNeeded();
@@ -338,6 +496,16 @@ function nextItem() {
     state.engine = new TypingEngine(item.kana, { caseSensitive: state.genre === "js" || state.genre === "sql" || state.genre === "vba" || state.genre === "shortcut" });
     buildRomajiLine();
   }
+
+  stopPlateFlow();
+  const kind = SUSHI_KINDS[Math.floor(Math.random() * SUSHI_KINDS.length)];
+  els.sushiPlate.innerHTML = sushiPlateSvg(kind);
+  els.sushiPlate.style.display = plateFlowSeconds(item) ? "block" : "none";
+  if (state.startTime && state.roundStats.itemsDone > state.lastEatenCount) {
+    state.lastEatenCount = state.roundStats.itemsDone;
+    showEatenPlate();
+  }
+  if (state.startTime) startPlateFlow();
 }
 
 function startRound() {
@@ -372,6 +540,7 @@ function startRound() {
   state.roundOver = false;
   stopTicking();
   state.roundStats = { correct: 0, miss: 0, itemsDone: 0, keyMissMap: {}, keyAttemptMap: {} };
+  state.lastEatenCount = 0;
   els.resultPanel.style.display = "none";
   els.rankingNameSetup.style.display = "none";
   els.rankingPanel.style.display = "none";
@@ -397,6 +566,7 @@ function finishRound() {
   if (state.roundOver) return;
   state.roundOver = true;
   stopTicking();
+  stopPlateFlow();
   const stored = loadStats();
   mergeKeyMaps(stored.keyMissMap, state.roundStats.keyMissMap);
   mergeKeyMaps(stored.keyAttemptMap, state.roundStats.keyAttemptMap);
@@ -514,6 +684,7 @@ function handleKeydown(e) {
   if (!state.startTime) {
     state.startTime = Date.now();
     startTicking();
+    startPlateFlow();
   }
 
   const prevUnitIndex = state.engine.currentUnitIndex;
@@ -688,6 +859,7 @@ function handleImeInput(e) {
   if (!state.startTime && !state.roundOver) {
     state.startTime = Date.now();
     startTicking();
+    startPlateFlow();
   }
   // ブラウザが付与するe.isComposingに加え、compositionstart/endで手動追跡している
   // state.isComposingも併用する(IME・ブラウザによってはisComposingの挙動に
@@ -814,6 +986,7 @@ els.furiganaButtons.forEach(btn => {
 
 function showSetupScreen() {
   stopTicking();
+  stopPlateFlow();
   state.roundOver = true;
   els.practiceScreen.style.display = "none";
   els.setupScreen.style.display = "block";
