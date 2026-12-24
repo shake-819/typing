@@ -86,16 +86,34 @@
           </button>
         </div>
 
-        <div class="difficulty-bar subgenre-bar" data-category-group="typing">
-          <button class="genre-btn active" data-genre="difficulty" data-difficulty="easy">易しい1</button>
-          <button class="genre-btn" data-genre="difficulty" data-difficulty="easy2">易しい2</button>
-          <button class="genre-btn" data-genre="difficulty" data-difficulty="normal">ふつう1</button>
-          <button class="genre-btn" data-genre="difficulty" data-difficulty="normal2">ふつう2</button>
-          <button class="genre-btn" data-genre="difficulty" data-difficulty="hard">難しい1</button>
-          <button class="genre-btn" data-genre="difficulty" data-difficulty="hard2">難しい2</button>
-          <button class="genre-btn" data-genre="difficulty" data-difficulty="extreme">激むず1</button>
-          <button class="genre-btn" data-genre="difficulty" data-difficulty="extreme2">激むず2</button>
-          <button class="genre-btn" data-genre="nagabun">長文</button>
+        <!-- 通常タイピング: 難易度ごとに行を分け、1と2を横に並べる。
+             セル全体が押せるラジオ式で、選択中は丸印と背景で示す。 -->
+        <div class="difficulty-rows subgenre-bar" data-category-group="typing">
+          <p class="difficulty-hint">難易度とセットを選んでください。1と2は問題が違います。</p>
+          <div class="difficulty-row">
+            <div class="difficulty-name"><strong>易しい</strong><span>単語</span></div>
+            <button class="genre-btn choice-btn active" data-genre="difficulty" data-difficulty="easy"><span class="choice-dot"></span><span class="choice-label">易しい 1</span><span class="choice-count">100問</span></button>
+            <button class="genre-btn choice-btn" data-genre="difficulty" data-difficulty="easy2"><span class="choice-dot"></span><span class="choice-label">易しい 2</span><span class="choice-count">115問</span></button>
+          </div>
+          <div class="difficulty-row">
+            <div class="difficulty-name"><strong>ふつう</strong><span>短い文章</span></div>
+            <button class="genre-btn choice-btn" data-genre="difficulty" data-difficulty="normal"><span class="choice-dot"></span><span class="choice-label">ふつう 1</span><span class="choice-count">50問</span></button>
+            <button class="genre-btn choice-btn" data-genre="difficulty" data-difficulty="normal2"><span class="choice-dot"></span><span class="choice-label">ふつう 2</span><span class="choice-count">50問</span></button>
+          </div>
+          <div class="difficulty-row">
+            <div class="difficulty-name"><strong>難しい</strong><span>長めの文章</span></div>
+            <button class="genre-btn choice-btn" data-genre="difficulty" data-difficulty="hard"><span class="choice-dot"></span><span class="choice-label">難しい 1</span><span class="choice-count">50問</span></button>
+            <button class="genre-btn choice-btn" data-genre="difficulty" data-difficulty="hard2"><span class="choice-dot"></span><span class="choice-label">難しい 2</span><span class="choice-count">50問</span></button>
+          </div>
+          <div class="difficulty-row">
+            <div class="difficulty-name"><strong>激むず</strong><span>長文</span></div>
+            <button class="genre-btn choice-btn" data-genre="difficulty" data-difficulty="extreme"><span class="choice-dot"></span><span class="choice-label">激むず 1</span><span class="choice-count">30問</span></button>
+            <button class="genre-btn choice-btn" data-genre="difficulty" data-difficulty="extreme2"><span class="choice-dot"></span><span class="choice-label">激むず 2</span><span class="choice-count">30問・ふりがな付き</span></button>
+          </div>
+          <div class="difficulty-row difficulty-row-long">
+            <div class="difficulty-name"><strong>長文</strong><span>別ジャンル</span></div>
+            <button class="genre-btn choice-btn" data-genre="nagabun"><span class="choice-dot"></span><span class="choice-label">長文</span></button>
+          </div>
         </div>
         <div class="difficulty-bar subgenre-bar" data-category-group="business" style="display:none;">
           <button class="genre-btn active" data-genre="business">ビジネス用語</button>
